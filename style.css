@@ -1,127 +1,132 @@
 body {
-    font: normal 17px Arial;
-    margin: 0;
-    padding: 0;
-    background-color: #f8f8f8;
-    color: #333;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fff8e1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-header {
-    background-color: #ff6347;
-    color: white;
-    padding: 20px 0;
-    display: flex;
-    position: fixed;
-    top: 0px;
-    right: 0px;
-    left: 0px;
-
+h1, h2 {
+  color: #ff6600;
 }
 
-header nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 15px;
-    font-weight: bold;
-}
-
-header nav a:hover {
-    text-decoration: underline;
-}
-
-main {
-    padding: 20px;
-}
-
-section {
-    margin-bottom: 40px;
-    padding: 20px;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-section h1 {
-    color: #ff6347;
-}
-
-section h2, section h3 {
-    color: #555;
-}
-
-section img.conteudo-sec{
-    max-width: 50%;
-    height: 200px;
-    border-radius: 8px;
-    margin-top: 20px;
+h3 {
+  color: #ffffff;
 }
 
 a {
-    color: #ff6347;
-    text-decoration: none;
+  text-decoration: none;
+  color: #ffffff;
 }
 
-a:hover {
-    text-decoration: underline;
+.banner {
+  background-color: #fff8e1;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  padding: 60px 20px;
 }
 
-#pedido label {
-    display: block;
-    margin-bottom: 10px;
-    font-weight: bold;
+.conteudo {
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #fff8e1;
 }
 
-#btnLogin {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #dfc5c0;
-    color: white;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
+.produtos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
 }
 
-#btnLogin:hover {
-    background-color: #e5533d;
+.produto {
+  border-radius: 30px;
+  border: 1px solid #ddd;
+  padding: 20px;
+  flex: 1 1 calc(100% / 3 - 40px);
+  max-width: calc(100% / 3 - 40px);
+  background-color: #ff6600;
+  color: #ffffff;
 }
 
-.conteudo-sec {
-    display: flex;
-    align-items: center;
+.produtos img {
+  width: 100%;
+  border-radius: 30px;
 }
 
-.conteudo-sec img {
-    max-width: 200px; /* Ajuste o tamanho da imagem conforme necessário */
-    margin-right: 20px; /* Espaço entre a imagem e o texto */
+.botaopedido {
+  border-radius: 30px;
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
 }
 
-.conteudo-sec p {
-    flex: 1;
+.botaopedido:hover {
+  background-color: #ff8800;
 }
 
-#prod div {
+/* Responsividade */
+
+/* Telas pequenas (mobile) */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  header .imagem img {
+    width: 100px; /* Reduz tamanho da logo */
+  }
+
+  .nav-cabecalho {
     flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .produtos {
+    flex-direction: column;
+  }
+
+  .produto {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* Telas muito pequenas (extra-small) */
+@media (max-width: 480px) {
+  .banner {
+    padding: 30px 10px;
+  }
+
+  .botaopedido {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  .pesquisa input,
+  .pesquisa button {
+    width: 100%;
+  }
+}
+
+/* Telas médias (tablets) */
+@media (max-width: 1024px) {
+  .produtos {
     gap: 10px;
+  }
+
+  .produto {
+    flex: 1 1 calc(100% / 2 - 20px);
+    max-width: calc(100% / 2 - 20px);
+  }
 }
 
-#prod img:hover {
-    transform: scale(1.05);
-}
 
-.section-content {
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.section-content img{
-    max-width: 50%;
-    height: 300px;
-    border-radius: 8px;
-    margin-right: 20px;
-}
-
-.section-content p {
-    flex: 1;
-    color: #555;
-}
